@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aruna Coffee House | Artisan Coffee, Bakery & Cozy Moments</title>
+  <meta name="description" content="Nikmati pengalaman kopi, specialty drinks, fresh bakery, dan suasana hangat di Aruna Coffee House." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            espresso: '#211713',
+            darkBrown: '#493023',
+            mocha: '#765039',
+            caramel: '#A87948',
+            softLatte: '#D9B987',
+            creamBg: '#F8F0E5',
+            warmWhite: '#FFFCF7',
+            arunaText: '#241C17',
+            arunaMuted: '#74675C',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- React & ReactDOM UMD -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel Standalone for JSX compilation in browser -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8F0E5;
+      color: #241C17;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F0E5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A87948;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F0E5] text-[#241C17]">
+  <div id="root"></div>
+
+  <!-- React Application Script -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // --- DATA ---
+    const SPECIALTIES = [
+      {
+        id: 'spec-1',
+        title: 'Espresso Bar',
+        description: 'Nikmati espresso dan racikan kopi berbasis espresso dengan karakter rasa yang kaya dan crema sempurna.',
+        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=800&auto=format&fit=crop',
+      },
+      {
+        id: 'spec-2',
+        title: 'Fresh Pastries',
+        description: 'Pilihan pastry dengan tekstur renyah di luar, lembut di dalam, dan cita rasa mentega pilihan yang menggugah selera.',
+        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800&auto=format&fit=crop',
+      },
+      {
+        id: 'spec-3',
+        title: 'Breakfast Menu',
+        description: 'Pilihan menu sarapan hangat dan bergizi yang diracik khusus untuk memulai hari dengan penuh energi.',
+        image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=800&auto=format&fit=crop',
+      },
+      {
+        id: 'spec-4',
+        title: 'Cold Brew Selection',
+        description: 'Pilihan kopi seduh dingin dengan proses ekstraksi lambat untuk cita rasa yang halus dan menyegarkan.',
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=800&auto=format&fit=crop',
+      },
+      {
+        id: 'spec-5',
+        title: 'Dessert Specials',
+        description: 'Berbagai pilihan kue manis dan dessert artisan untuk melengkapi momen santai minum kopi Anda.',
+        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800&auto=format&fit=crop',
+      },
+      {
+        id: 'spec-6',
+        title: 'Premium Beans',
+        description: 'Koleksi biji kopi pilihan dari dataran tinggi nusantara dan mancanegara dengan aroma serta karakter istimewa.',
+        image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=800&auto=format&fit=crop',
+      },
+    ];
+
+    const MENU_ITEMS = [
+      {
+        id: 'menu-1',
+        name: 'Aruna Signature Latte',
+        category: 'coffee',
+        description: 'House blend espresso dengan susu segar pilihan dan sentuhan sirup karamel rahasia Aruna.',
+        price: 38000,
+        image: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?q=80&w=600&auto=format&fit=crop',
+        badge: 'Favorit',
+        calories: '180 kcal',
+        rating: 4.9,
+      },
+      {
+        id: 'menu-2',
+        name: 'Caramel Macchiato',
+        category: 'coffee',
+        description: 'Espresso kaya rasa berpadu dengan susu kukus, vanilla, dan saus karamel di atasnya.',
+        price: 42000,
+        image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?q=80&w=600&auto=format&fit=crop',
+        calories: '220 kcal',
+        rating: 4.8,
+      },
+      {
+        id: 'menu-3',
+        name: 'Caffè Americano',
+        category: 'coffee',
+        description: 'Double shot espresso murni dengan tambahan air panas, menghadirkan aroma kopi yang kuat.',
+        price: 32000,
+        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600&auto=format&fit=crop',
+        calories: '10 kcal',
+        rating: 4.7,
+      },
+      {
+        id: 'menu-4',
+        name: 'Café Mocha',
+        category: 'coffee',
+        description: 'Kombinasi sempurna antara espresso, cokelat hitam artisan, dan susu bertekstur lembut.',
+        price: 40000,
+        image: 'https://images.unsplash.com/photo-1530373239216-42518e6b403e?q=80&w=600&auto=format&fit=crop',
+        badge: 'Best Seller',
+        calories: '290 kcal',
+        rating: 4.9,
+      },
+      {
+        id: 'menu-5',
+        name: 'Kopi Susu Gula Aren',
+        category: 'coffee',
+        description: 'Espresso khas Aruna dengan manisnya gula aren murni dan susu creamy yang memanjakan lidah.',
+        price: 35000,
+        image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600&auto=format&fit=crop',
+        badge: 'Klasik Lokal',
+        calories: '210 kcal',
+        rating: 5.0,
+      },
+      {
+        id: 'menu-6',
+        name: 'Ceremonial Matcha Latte',
+        category: 'non-coffee',
+        description: 'Bubuk teh hijau matcha Jepang pilihan berkualitas tinggi dengan susu segar.',
+        price: 42000,
+        image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=600&auto=format&fit=crop',
+        badge: 'Recommended',
+        calories: '160 kcal',
+        rating: 4.8,
+      },
+      {
+        id: 'menu-7',
+        name: 'Belgian Dark Chocolate',
+        category: 'non-coffee',
+        description: 'Minuman cokelat lezat dari biji kakao Belgia murni dengan foam lembut di atasnya.',
+        price: 38000,
+        image: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?q=80&w=600&auto=format&fit=crop',
+        calories: '280 kcal',
+        rating: 4.7,
+      },
+      {
+        id: 'menu-8',
+        name: 'Lychee Tea Artisan',
+        category: 'non-coffee',
+        description: 'Teh hitam premium beraroma buah leci segar lengkap dengan buah leci pilihan.',
+        price: 34000,
+        image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=600&auto=format&fit=crop',
+        calories: '120 kcal',
+        rating: 4.6,
+      },
+      {
+        id: 'menu-9',
+        name: 'Butter Croissant',
+        category: 'bakery',
+        description: 'Pastry klasik Prancis dengan lapisan renyah dan aroma mentega yang harum menggugah selera.',
+        price: 28000,
+        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=600&auto=format&fit=crop',
+        badge: 'Freshly Baked',
+        calories: '240 kcal',
+        rating: 4.9,
+      },
+      {
+        id: 'menu-10',
+        name: 'Pain au Chocolat',
+        category: 'bakery',
+        description: 'Croissant renyah berisikan batang cokelat hitam premium yang meleleh di mulut.',
+        price: 32000,
+        image: 'https://images.unsplash.com/photo-1623341214825-9f4f963727da?q=80&w=600&auto=format&fit=crop',
+        calories: '310 kcal',
+        rating: 4.8,
+      },
+      {
+        id: 'menu-11',
+        name: 'Cinnamon Roll',
+        category: 'bakery',
+        description: 'Roti gulung lembut dengan taburan kayu manis aromatik danglasir krim keju.',
+        price: 30000,
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600&auto=format&fit=crop',
+        calories: '350 kcal',
+        rating: 4.7,
+      },
+      {
+        id: 'menu-12',
+        name: 'Avocado Toast & Poached Egg',
+        category: 'food',
+        description: 'Roti sourdough panggang dengan alpukat segar, telur setengah matang, dan taburan chia seeds.',
+        price: 55000,
+        image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=600&auto=format&fit=crop',
+        badge: 'Healthy Choice',
+        calories: '380 kcal',
+        rating: 4.9,
+      },
+      {
+        id: 'menu-13',
+        name: 'Aruna Truffle Fries',
+        category: 'food',
+        description: 'Kentang goreng renyah dengan minyak truffle murni, keju parmesan, dan saus aioli spesial.',
+        price: 45000,
+        image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=600&auto=format&fit=crop',
+        calories: '420 kcal',
+        rating: 4.8,
+      },
+      {
+        id: 'menu-14',
+        name: 'Classic Tiramisu',
+        category: 'dessert',
+        description: 'Kue penutup khas Italia dengan rendaman espresso, mascarpone lembut, dan taburan bubuk kokoa.',
+        price: 48000,
+        image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600&auto=format&fit=crop',
+        badge: 'Chef Choice',
+        calories: '360 kcal',
+        rating: 5.0,
+      },
+      {
+        id: 'menu-15',
+        name: 'New York Cheesecake',
+        category: 'dessert',
+        description: 'Kue keju lembut dengan selai buah beri segar di atasnya, manis dan menyegarkan.',
+        price: 45000,
+        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=600&auto=format&fit=crop',
+        calories: '400 kcal',
+        rating: 4.8,
+      },
+    ];
+
+    const TESTIMONIALS = [
+      {
+        id: 'test-1',
+        name: 'Sarah Wijaya',
+        role: 'Coffee Enthusiast & Writer',
+        comment: 'Aruna Coffee House menghadirkan suasana hangat yang sangat cocok untuk bekerja maupun bersantai. Kopi Signature Latte mereka benar-benar luar biasa dengan keseimbangan rasa yang pas di lidah.',
+        rating: 5,
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop',
+      },
+      {
+        id: 'test-2',
+        name: 'Reza Pratama',
+        role: 'Architect & Regular Customer',
+        comment: 'Desain interior yang minimalis hangat dipadukan dengan aroma kopi artisan yang menenangkan. Tempat favorit saya untuk menikmati croissant hangat di pagi hari.',
+        rating: 5,
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop',
+      },
+      {
+        id: 'test-3',
+        name: 'Dinda Maharani',
+        role: 'Food & Lifestyle Blogger',
+        comment: 'Pelayanan yang ramah dan kualitas makanan serta minuman yang konsisten membuat saya selalu ingin kembali ke Aruna. Tiramisu dan manual brew mereka sangat direkomendasikan!',
+        rating: 5,
+        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop',
+      },
+    ];
+
+    const INSTAGRAM_PHOTOS = [
+      'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=600&auto=format&fit=crop',
+    ];
+
+    // --- COMPONENTS ---
+    function Navbar({ cartCount, onOpenCart }) {
+      const [isScrolled, setIsScrolled] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+      useEffect(() => {
+        const handleScroll = () => {
+          setIsScrolled(window.scrollY > 40);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const navLinks = [
+        { name: 'Beranda', href: '#beranda' },
+        { name: 'Coffee', href: '#coffee' },
+        { name: 'Featured', href: '#coffee' },
+        { name: 'Menu', href: '#menu' },
+        { name: 'Our Story', href: '#story' },
+        { name: 'Lokasi', href: '#lokasi' },
+      ];
+
+      const handleNavClick = (href) => {
+        setMobileMenuOpen(false);
+        const element = document.querySelector(href);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      return (
+        <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#211713] text-[#FFFCF7] ${isScrolled ? 'py-3 shadow-xl bg-opacity-95 backdrop-blur-md' : 'py-5 bg-opacity-90'}`}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between">
+              <a href="#beranda" onClick={(e) => { e.preventDefault(); handleNavClick('#beranda'); }} className="flex items-center gap-2 group cursor-pointer">
+                <div className="w-10 h-10 rounded-full border border-[#A87948] flex items-center justify-center text-[#A87948] group-hover:bg-[#A87948] group-hover:text-[#211713] transition-all">
+                  ☕
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-serif text-lg font-bold tracking-wider text-[#FFFCF7]">ARUNA</span>
+                  <span className="text-[10px] tracking-widest text-[#D9B987] uppercase">COFFEE HOUSE</span>
+                </div>
+              </a>
+
+              <nav className="hidden md:flex items-center space-x-8">
+                {navLinks.map((link) => (
+                  <a key={link.name} href={link.href} onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }} className="text-sm font-medium text-[#D9B987] hover:text-[#FFFCF7] transition-colors tracking-wide">
+                    {link.name}
+                  </a>
+                ))}
+              </nav>
+
+              <div className="flex items-center gap-4">
+                <button onClick={onOpenCart} className="relative p-2.5 rounded-full bg-[#493023] hover:bg-[#765039] text-[#FFFCF7] transition-colors border border-[#A87948]/30" aria-label="Keranjang">
+                  🛒
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#A87948] text-[#211713] text-xs font-bold flex items-center justify-center shadow">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+
+                <button onClick={() => handleNavClick('#menu')} className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-[#A87948] text-[#D9B987] hover:bg-[#A87948] hover:text-[#211713] text-sm font-medium transition-all duration-300 tracking-wide">
+                  ORDER ONLINE
+                </button>
+
+                <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-2 rounded-lg text-[#D9B987] hover:text-[#FFFCF7] hover:bg-[#493023]">
+                  {mobileMenuOpen ? '✕' : '☰'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {mobileMenuOpen && (
+            <div className="md:hidden absolute top-full left-0 right-0 bg-[#211713] border-t border-[#493023] shadow-2xl py-6 px-6">
+              <div className="flex flex-col space-y-4">
+                {navLinks.map((link) => (
+                  <a key={link.name} href={link.href} onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }} className="text-base font-medium text-[#D9B987] hover:text-[#FFFCF7] py-2 border-b border-[#493023]/40">
+                    {link.name}
+                  </a>
+                ))}
+                <button onClick={() => { setMobileMenuOpen(false); onOpenCart(); }} className="w-full mt-2 py-3 rounded-full bg-[#A87948] text-[#211713] font-semibold text-center">
+                  LIHAT KERANJANG ({cartCount})
+                </button>
+              </div>
+            </div>
+          )}
+        </header>
+      );
+    }
+
+    function Hero() {
+      const scrollToSection = (id) => {
+        const el = document.querySelector(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      return (
+        <section id="beranda" className="relative min-h-[92vh] flex items-center pt-28 pb-32 overflow-hidden bg-[#211713]">
+          <div className="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=2000&auto=format&fit=crop" alt="Aruna Coffee House" className="w-full h-full object-cover object-center scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#211713]/90 via-[#211713]/70 to-[#211713]/40" />
+          </div>
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div className="max-w-3xl space-y-6 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#D9B987] text-xs font-semibold tracking-widest uppercase">
+                ✨ Artisan Coffee & Warm Experiences
+              </div>
+
+              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#FFFCF7] leading-[1.15]">
+                Crafted Coffee, <br />
+                <span className="text-[#D9B987] italic font-normal">Cozy Moments</span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#F8F0E5]/90 max-w-xl font-normal leading-relaxed">
+                Nikmati pengalaman menikmati kopi pilihan, minuman racikan spesial, dan sajian bakery fresh dalam suasana yang hangat dan nyaman di Aruna Coffee House.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-4">
+                <button onClick={() => scrollToSection('#menu')} className="px-8 py-4 rounded-full bg-[#A87948] hover:bg-[#D9B987] text-[#211713] font-bold text-sm tracking-wide transition-all shadow-lg flex items-center gap-2">
+                  <span>JELAJAHI MENU</span> →
+                </button>
+                <button onClick={() => scrollToSection('#story')} className="px-8 py-4 rounded-full border border-white/40 text-[#FFFCF7] hover:bg-white/10 font-semibold text-sm tracking-wide transition-all backdrop-blur-sm">
+                  KENALI KAMI
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/20 max-w-lg">
+                <div>
+                  <div className="font-serif text-2xl font-bold text-[#D9B987]">100%</div>
+                  <div className="text-xs text-[#F8F0E5]/70 mt-0.5">Arabika Pilihan</div>
+                </div>
+                <div>
+                  <div className="font-serif text-2xl font-bold text-[#D9B987]">Fresh</div>
+                  <div className="text-xs text-[#F8F0E5]/70 mt-0.5">Bakery Setiap Hari</div>
+                </div>
+                <div>
+                  <div className="font-serif text-2xl font-bold text-[#D9B987]">Cozy</div>
+                  <div className="text-xs text-[#F8F0E5]/70 mt-0.5">Suasana Artisan</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function FeatureCards() {
+      const cards = [
+        { title: 'Signature Coffee', description: 'Racikan kopi pilihan dengan karakter rasa yang khas dan aroma yang memikat.', target: '#menu' },
+        { title: 'Fresh Bakery', description: 'Pilihan pastry dan bakery dengan cita rasa lezat untuk menemani waktu santai.', target: '#menu' },
+        { title: 'Specialty Drinks', description: 'Beragam minuman spesial yang diracik untuk memberikan pengalaman berbeda.', target: '#menu' },
+      ];
+
+      const handleClick = (target) => {
+        const el = document.querySelector(target);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      return (
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 sm:-mt-24 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {cards.map((card, idx) => (
+              <div key={idx} onClick={() => handleClick(card.target)} className="group bg-white/22 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-white/40 hover:border-[#A87948] transition-all duration-300 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between">
+                <div>
+                  <div className="w-14 h-14 rounded-2xl bg-[#211713]/90 backdrop-blur-sm border border-[#A87948]/40 flex items-center justify-center text-[#D9B987] mb-6">
+                    ☕
+                  </div>
+                  <h3 className="font-serif text-xl font-bold text-[#211713] mb-3 group-hover:text-[#A87948] transition-colors">{card.title}</h3>
+                  <p className="text-sm text-[#493023] leading-relaxed mb-6 font-medium">{card.description}</p>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-[#211713] group-hover:text-[#A87948] transition-colors tracking-wider uppercase">
+                  <span>Selengkapnya</span> →
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function Specialties() {
+      const scrollToMenu = () => {
+        const el = document.querySelector('#menu');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      return (
+        <section id="coffee" className="py-20 bg-[#F8F0E5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#D9B987]/30 text-[#493023] text-xs font-semibold tracking-widest uppercase mb-3">
+                ✨ Koleksi Unggulan
+              </div>
+              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#211713] mb-4">Our Café Specialties</h2>
+              <p className="text-sm sm:text-base text-[#74675C]">Temukan berbagai pilihan kopi, bakery, dan sajian favorit yang kami hadirkan untuk menemani setiap momen Anda.</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {SPECIALTIES.map((item) => (
+                <div key={item.id} onClick={scrollToMenu} className="group bg-[#FFFCF7] rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-[#D9B987]/30 flex flex-col cursor-pointer">
+                  <div className="relative h-64 overflow-hidden bg-[#211713]">
+                    <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" />
+                    <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#211713]/80 backdrop-blur-md text-[#D9B987] text-xs font-semibold border border-[#A87948]/30">Aruna Spec</span>
+                  </div>
+                  <div className="p-6 flex flex-col flex-grow justify-between">
+                    <div>
+                      <h3 className="font-serif text-xl font-bold text-[#211713] mb-2.5 group-hover:text-[#A87948] transition-colors">{item.title}</h3>
+                      <p className="text-sm text-[#74675C] leading-relaxed mb-4">{item.description}</p>
+                    </div>
+                    <div className="pt-4 border-t border-[#F8F0E5] flex items-center justify-between text-xs font-bold text-[#A87948]">
+                      <span>PESAN SEKARANG</span><span>→</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function OurStory() {
+      return (
+        <section id="story" className="py-24 bg-[#FFFCF7] overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+              <div className="lg:col-span-6 relative">
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#D9B987]/30 bg-[#211713]">
+                  <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1000&auto=format&fit=crop" alt="Aruna Story" className="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-700" />
+                </div>
+              </div>
+              <div className="lg:col-span-6 space-y-6">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F8F0E5] text-[#A87948] text-xs font-semibold tracking-widest uppercase border border-[#A87948]/30">
+                  OUR STORY
+                </div>
+                <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#211713] leading-tight">Lebih dari Sekadar Secangkir Kopi</h2>
+                <div className="space-y-4 text-base text-[#74675C] leading-relaxed">
+                  <p>Aruna Coffee House menghadirkan ruang untuk menikmati kopi, berbagi cerita, dan menciptakan momen berharga. Kami menggabungkan kecintaan terhadap kopi dengan suasana yang hangat dan pelayanan yang bersahabat.</p>
+                  <p>Setiap kunjungan menjadi kesempatan untuk menikmati pilihan minuman dan sajian yang menemani berbagai aktivitas Anda.</p>
+                </div>
+                <div className="pt-4">
+                  <a href="#menu" className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#211713] hover:bg-[#493023] text-[#D9B987] font-bold text-sm tracking-wide transition-all shadow-lg">
+                    JELAJAHI MENU KAMI
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function ProductModal({ item, onClose, onAddToCart }) {
+      const [quantity, setQuantity] = useState(1);
+      const [notes, setNotes] = useState('');
+
+      if (!item) return null;
+
+      const handleAdd = () => {
+        onAddToCart(item, quantity, notes);
+        onClose();
+      };
+
+      const formatIDR = (price) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price);
+
+      return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#211713]/80 backdrop-blur-sm">
+          <div className="bg-[#FFFCF7] rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#D9B987]/40 relative">
+            <button onClick={onClose} className="absolute top-3 right-3 z-10 p-2 rounded-full bg-[#211713]/70 text-[#FFFCF7] hover:bg-[#211713]">✕</button>
+            <div className="relative h-40 sm:h-48 bg-[#211713]">
+              <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+              {item.badge && <span className="absolute bottom-3 left-5 px-3 py-1 rounded-full bg-[#A87948] text-[#211713] text-xs font-bold uppercase">{item.badge}</span>}
+            </div>
+            <div className="p-5 sm:p-6 space-y-4">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-xs font-semibold tracking-widest text-[#A87948] uppercase">{item.category}</span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#211713] mt-0.5">{item.name}</h3>
+                </div>
+                <div className="text-right shrink-0">
+                  <span className="font-serif text-xl sm:text-2xl font-bold text-[#A87948]">{formatIDR(item.price)}</span>
+                </div>
+              </div>
+              <p className="text-xs sm:text-sm text-[#74675C] leading-relaxed">{item.description}</p>
+              <div>
+                <label className="block text-xs font-bold text-[#211713] uppercase tracking-wider mb-1.5">Catatan Pesanan (Opsional)</label>
+                <input type="text" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Contoh: Less sugar, extra hot, dll." className="w-full px-4 py-2 rounded-xl border border-[#D9B987]/50 bg-[#F8F0E5]/50 text-xs sm:text-sm text-[#211713] focus:outline-none focus:border-[#A87948]" />
+              </div>
+              <div className="flex items-center gap-3 pt-3 border-t border-[#F8F0E5]">
+                <div className="flex items-center border border-[#D9B987] rounded-xl overflow-hidden bg-[#F8F0E5] shrink-0">
+                  <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="p-2.5 text-[#493023]">-</button>
+                  <span className="w-10 text-center font-bold text-[#211713] text-sm">{quantity}</span>
+                  <button onClick={() => setQuantity(quantity + 1)} className="p-2.5 text-[#493023]">+</button>
+                </div>
+                <button onClick={handleAdd} className="flex-grow py-3 px-5 rounded-xl bg-[#211713] hover:bg-[#493023] text-[#D9B987] font-bold text-xs sm:text-sm tracking-wide transition-all shadow-lg flex items-center justify-center gap-2">
+                  <span>TAMBAH KE PESANAN • {formatIDR(item.price * quantity)}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function MenuSection({ onAddToCart }) {
+      const [activeCategory, setActiveCategory] = useState('all');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [selectedItem, setSelectedItem] = useState(null);
+
+      const categories = [
+        { id: 'all', name: 'All Menu' },
+        { id: 'coffee', name: 'Coffee' },
+        { id: 'non-coffee', name: 'Non-Coffee' },
+        { id: 'bakery', name: 'Bakery' },
+        { id: 'food', name: 'Food' },
+        { id: 'dessert', name: 'Dessert' },
+      ];
+
+      const filteredItems = MENU_ITEMS.filter((item) => {
+        const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+        const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || item.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      const formatIDR = (price) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price);
+
+      return (
+        <section id="menu" className="py-24 bg-[#FFFCF7]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F8F0E5] text-[#A87948] text-xs font-semibold tracking-widest uppercase border border-[#A87948]/30 mb-3">
+                ✨ EXPLORE OUR MENU
+              </div>
+              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#211713] mb-4">Temukan Favorit Anda</h2>
+              <p className="text-sm sm:text-base text-[#74675C]">Pilih dari ragam kopi artisan, minuman menyegarkan, pastry hangat, hingga dessert pilihan kami.</p>
+            </div>
+
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
+              <div className="flex flex-wrap items-center justify-center gap-2 bg-[#F8F0E5] p-1.5 rounded-2xl border border-[#D9B987]/40">
+                {categories.map((cat) => (
+                  <button key={cat.id} onClick={() => setActiveCategory(cat.id)} className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${activeCategory === cat.id ? 'bg-[#211713] text-[#D9B987] shadow-md' : 'text-[#74675C] hover:text-[#211713]'}`}>
+                    {cat.name}
+                  </button>
+                ))}
+              </div>
+              <div className="relative w-full md:w-72">
+                <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Cari menu favorit..." className="w-full px-4 py-2.5 rounded-xl bg-[#F8F0E5] border border-[#D9B987]/50 text-sm text-[#211713] focus:outline-none focus:border-[#A87948]" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredItems.map((item) => (
+                <div key={item.id} className="group bg-[#F8F0E5] rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-[#D9B987]/30 flex flex-col justify-between">
+                  <div>
+                    <div onClick={() => setSelectedItem(item)} className="relative h-60 overflow-hidden bg-[#211713] cursor-pointer">
+                      <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                      {item.badge && <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#211713]/90 text-[#D9B987] text-xs font-bold uppercase border border-[#A87948]/40">{item.badge}</span>}
+                    </div>
+                    <div className="p-6">
+                      <h3 onClick={() => setSelectedItem(item)} className="font-serif text-xl font-bold text-[#211713] mb-2 hover:text-[#A87948] transition-colors cursor-pointer">{item.name}</h3>
+                      <p className="text-sm text-[#74675C] line-clamp-2 leading-relaxed mb-4">{item.description}</p>
+                    </div>
+                  </div>
+                  <div className="px-6 pb-6 pt-0 flex items-center justify-between border-t border-[#D9B987]/20 pt-4 mt-auto">
+                    <span className="font-serif text-lg font-bold text-[#A87948]">{formatIDR(item.price)}</span>
+                    <button onClick={() => setSelectedItem(item)} className="px-4 py-2.5 rounded-xl bg-[#211713] hover:bg-[#493023] text-[#D9B987] font-semibold text-xs transition-all flex items-center gap-1.5 shadow">
+                      + PESAN
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <ProductModal item={selectedItem} onClose={() => setSelectedItem(null)} onAddToCart={onAddToCart} />
+        </section>
+      );
+    }
+
+    function Testimonials() {
+      const [currentIndex, setCurrentIndex] = useState(0);
+      const currentTestimonial = TESTIMONIALS[currentIndex];
+
+      return (
+        <section className="py-24 bg-[#F8F0E5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div className="lg:col-span-6 space-y-6">
+                <div className="flex items-center gap-1 text-[#A87948]">★★★★★</div>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#211713]">Cerita dari Para Penikmat Aruna</h2>
+                <div className="p-8 rounded-3xl bg-[#FFFCF7] shadow-lg border border-[#D9B987]/30 space-y-6">
+                  <p className="text-base sm:text-lg text-[#74675C] italic leading-relaxed">"{currentTestimonial.comment}"</p>
+                  <div className="flex items-center justify-between pt-4 border-t border-[#F8F0E5]">
+                    <div className="flex items-center gap-4">
+                      <img src={currentTestimonial.avatar} alt={currentTestimonial.name} className="w-12 h-12 rounded-full object-cover border-2 border-[#A87948]" />
+                      <div>
+                        <h4 className="font-serif font-bold text-[#211713] text-base">{currentTestimonial.name}</h4>
+                        <p className="text-xs text-[#A87948]">{currentTestimonial.role}</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <button onClick={() => setCurrentIndex(prev => prev === 0 ? TESTIMONIALS.length - 1 : prev - 1)} className="p-2.5 rounded-full bg-[#F8F0E5] hover:bg-[#A87948] text-[#211713]">‹</button>
+                      <button onClick={() => setCurrentIndex(prev => prev === TESTIMONIALS.length - 1 ? 0 : prev + 1)} className="p-2.5 rounded-full bg-[#F8F0E5] hover:bg-[#A87948] text-[#211713]">›</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="lg:col-span-6">
+                <div className="grid grid-cols-3 gap-4">
+                  {INSTAGRAM_PHOTOS.map((photo, index) => (
+                    <div key={index} className="relative rounded-2xl overflow-hidden h-36 sm:h-44 shadow-md border border-[#D9B987]/30 bg-[#211713]">
+                      <img src={photo} alt={`Instagram ${index}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function InstagramSection() {
+      return (
+        <section className="py-24 bg-[#FFFCF7]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#211713] mb-4">Follow Our Coffee Moments</h2>
+            <p className="text-sm sm:text-base text-[#74675C] mb-12">Ikuti aktivitas dan momen spesial Aruna Coffee House.</p>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
+              {INSTAGRAM_PHOTOS.map((photo, index) => (
+                <div key={index} className="rounded-2xl overflow-hidden h-52 bg-[#211713]">
+                  <img src={photo} alt="IG" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                </div>
+              ))}
+            </div>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#211713] text-[#D9B987] font-bold text-sm tracking-widest shadow-xl">
+              FOLLOW US ON INSTAGRAM
+            </a>
+          </div>
+        </section>
+      );
+    }
+
+    function LocationSection() {
+      return (
+        <section id="lokasi" className="py-24 bg-[#F8F0E5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#211713] mb-4">Temukan Tempat Nyaman untuk Menikmati Kopi</h2>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div className="lg:col-span-5">
+                <div className="bg-[#FFFCF7] p-8 rounded-3xl shadow-lg border border-[#D9B987]/30 space-y-6">
+                  <h3 className="font-serif text-2xl font-bold text-[#211713]">Aruna Coffee House Flagship</h3>
+                  <div className="space-y-4 text-sm text-[#74675C]">
+                    <p>📍 Jl. Senopati Raya No. 45, Kebayoran Baru, Jakarta Selatan</p>
+                    <p>🕒 Senin - Minggu: 07.00 - 22.00 WIB</p>
+                    <p>📞 +62 812-3456-7890 (WhatsApp)</p>
+                  </div>
+                  <div className="flex gap-3 pt-4 border-t border-[#F8F0E5]">
+                    <a href="https://maps.google.com" target="_blank" rel="noreferrer" className="flex-1 py-3 text-center rounded-xl bg-[#211713] text-[#D9B987] font-bold text-xs uppercase">Petunjuk Arah</a>
+                    <a href="https://wa.me/6281234567890" target="_blank" rel="noreferrer" className="flex-1 py-3 text-center rounded-xl bg-[#A87948] text-[#211713] font-bold text-xs uppercase">WhatsApp</a>
+                  </div>
+                </div>
+              </div>
+              <div className="lg:col-span-7">
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-[#211713] h-[450px]">
+                  <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop" alt="Location" className="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Footer() {
+      return (
+        <footer className="bg-[#211713] text-[#FFFCF7] pt-20 pb-12 border-t border-[#493023]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+              <div className="space-y-4">
+                <h3 className="font-serif text-lg font-bold text-[#FFFCF7]">ARUNA COFFEE HOUSE</h3>
+                <p className="text-sm text-[#F8F0E5]/70">Destinasi kopi artisan modern dengan suasana hangat.</p>
+              </div>
+              <div className="space-y-4">
+                <h4 className="font-serif text-lg font-bold text-[#D9B987]">Navigasi</h4>
+                <ul className="space-y-2 text-sm text-[#F8F0E5]/70">
+                  <li><a href="#beranda">Beranda</a></li>
+                  <li><a href="#coffee">Featured</a></li>
+                  <li><a href="#menu">Menu</a></li>
+                  <li><a href="#story">Our Story</a></li>
+                  <li><a href="#lokasi">Lokasi</a></li>
+                </ul>
+              </div>
+              <div className="space-y-4">
+                <h4 className="font-serif text-lg font-bold text-[#D9B987]">Menu</h4>
+                <p className="text-sm text-[#F8F0E5]/70">Signature Coffee, Pastry, Breakfast, Dessert</p>
+              </div>
+              <div className="space-y-4">
+                <h4 className="font-serif text-lg font-bold text-[#D9B987]">Kontak</h4>
+                <p className="text-sm text-[#F8F0E5]/70">Jl. Senopati Raya No. 45, Jakarta Selatan</p>
+              </div>
+            </div>
+            <div className="pt-8 border-t border-[#493023] text-xs text-[#F8F0E5]/50 text-center">
+              © 2026 Aruna Coffee House. All Rights Reserved.
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    function CartDrawer({ isOpen, onClose, cart, onUpdateQuantity, onRemoveItem, onClearCart }) {
+      const [customerName, setCustomerName] = useState('');
+      const [customerPhone, setCustomerPhone] = useState('');
+      const [orderType, setOrderType] = useState('takeaway');
+
+      if (!isOpen) return null;
+
+      const subtotal = cart.reduce((sum, ci) => sum + ci.item.price * ci.quantity, 0);
+      const tax = Math.round(subtotal * 0.1);
+      const total = subtotal + tax;
+
+      const formatIDR = (price) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price);
+
+      const handleWhatsAppCheckout = (e) => {
+        e.preventDefault();
+        if (cart.length === 0) return;
+        const itemsList = cart.map((ci, idx) => `${idx + 1}. *${ci.item.name}* (x${ci.quantity}) - ${formatIDR(ci.item.price * ci.quantity)}`).join('\n');
+        const message = encodeURIComponent(`☕ *PESANAN ARUNA COFFEE HOUSE*\n\nNama: *${customerName || 'Tamu'}*\nNo. WA: *${customerPhone || '-'}*\nTipe: *${orderType}*\n\n*Pesanan:*\n${itemsList}\n\n*TOTAL: ${formatIDR(total)}*`);
+        window.open(`https://wa.me/6281234567890?text=${message}`, '_blank');
+        onClearCart();
+        onClose();
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 overflow-hidden bg-[#211713]/70 backdrop-blur-sm">
+          <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div className="w-screen max-w-md bg-[#FFFCF7] shadow-2xl flex flex-col border-l border-[#D9B987]/30">
+              <div className="p-6 bg-[#211713] text-[#FFFCF7] flex items-center justify-between">
+                <h3 className="font-serif text-xl font-bold">Keranjang Pesanan</h3>
+                <button onClick={onClose} className="p-2 rounded-full text-[#D9B987]">✕</button>
+              </div>
+              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+                {cart.length === 0 ? (
+                  <div className="text-center py-20 text-[#74675C]">Keranjang kosong</div>
+                ) : (
+                  <>
+                    <div className="space-y-4">
+                      {cart.map((ci) => (
+                        <div key={ci.item.id} className="p-4 rounded-2xl bg-[#F8F0E5] flex gap-4 items-center">
+                          <img src={ci.item.image} alt={ci.item.name} className="w-16 h-16 rounded-xl object-cover" />
+                          <div className="flex-1">
+                            <h4 className="font-bold text-sm text-[#211713]">{ci.item.name}</h4>
+                            <p className="text-xs text-[#A87948]">{formatIDR(ci.item.price)}</p>
+                            <div className="flex items-center gap-2 mt-2">
+                              <button onClick={() => onUpdateQuantity(ci.item.id, ci.quantity - 1)} className="px-2 bg-white rounded">-</button>
+                              <span className="text-xs font-bold">{ci.quantity}</span>
+                              <button onClick={() => onUpdateQuantity(ci.item.id, ci.quantity + 1)} className="px-2 bg-white rounded">+</button>
+                              <button onClick={() => onRemoveItem(ci.item.id)} className="ml-auto text-red-500 text-xs">Hapus</button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <form onSubmit={handleWhatsAppCheckout} className="space-y-4 pt-4 border-t border-[#D9B987]/30">
+                      <div>
+                        <label className="block text-xs font-bold text-[#211713] mb-1">Nama</label>
+                        <input type="text" required value={customerName} onChange={(e) => setCustomerName(e.target.value)} className="w-full px-4 py-2 rounded-xl bg-[#F8F0E5] border border-[#D9B987]" />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-[#211713] mb-1">WhatsApp</label>
+                        <input type="tel" required value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} className="w-full px-4 py-2 rounded-xl bg-[#F8F0E5] border border-[#D9B987]" />
+                      </div>
+                    </form>
+                  </>
+                )}
+              </div>
+              {cart.length > 0 && (
+                <div className="p-6 bg-[#F8F0E5] border-t border-[#D9B987]/30 space-y-4">
+                  <div className="flex justify-between font-serif font-bold text-lg text-[#211713]">
+                    <span>Total:</span>
+                    <span className="text-[#A87948]">{formatIDR(total)}</span>
+                  </div>
+                  <button onClick={handleWhatsAppCheckout} className="w-full py-4 rounded-xl bg-[#211713] text-[#D9B987] font-bold text-sm tracking-wide shadow-xl">
+                    CHECKOUT VIA WHATSAPP
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [cart, setCart] = useState([]);
+      const [isCartOpen, setIsCartOpen] = useState(false);
+      const [toast, setToast] = useState(null);
+
+      const showToast = (msg) => {
+        setToast(msg);
+        setTimeout(() => setToast(null), 3000);
+      };
+
+      const handleAddToCart = (item, quantity, notes) => {
+        setCart(prev => [...prev, { item, quantity, notes }]);
+        showToast(`Berhasil menambahkan ${item.name}`);
+      };
+
+      const handleUpdateQuantity = (itemId, qty) => {
+        if (qty <= 0) {
+          setCart(prev => prev.filter(ci => ci.item.id !== itemId));
+        } else {
+          setCart(prev => prev.map(ci => ci.item.id === itemId ? { ...ci, quantity: qty } : ci));
+        }
+      };
+
+      const handleRemoveItem = (itemId) => {
+        setCart(prev => prev.filter(ci => ci.item.id !== itemId));
+      };
+
+      const handleClearCart = () => setCart([]);
+
+      const totalCartCount = cart.reduce((sum, ci) => sum + ci.quantity, 0);
+
+      return (
+        <div className="min-h-screen bg-[#F8F0E5] text-[#241C17] flex flex-col font-sans">
+          {toast && (
+            <div className="fixed bottom-6 right-6 z-50 bg-[#211713] text-[#FFFCF7] px-6 py-3.5 rounded-2xl shadow-2xl border border-[#A87948]">
+              {toast}
+            </div>
+          )}
+          <Navbar cartCount={totalCartCount} onOpenCart={() => setIsCartOpen(true)} />
+          <main className="flex-grow">
+            <Hero />
+            <FeatureCards />
+            <Specialties />
+            <OurStory />
+            <MenuSection onAddToCart={handleAddToCart} />
+            <Testimonials />
+            <InstagramSection />
+            <LocationSection />
+          </main>
+          <Footer />
+          <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cart={cart} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onClearCart={handleClearCart} />
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
